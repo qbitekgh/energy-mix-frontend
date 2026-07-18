@@ -19,7 +19,6 @@ function App() {
   return (
     <div className="app-container">
       <header className="app-header">
-        <span className="app-eyebrow">Wielka Brytania · Sieć elektroenergetyczna</span>
         <h1>Miks energetyczny UK</h1>
         <p className="app-subtitle">
           Prognoza udziału czystej energii i optymalne okno ładowania EV, na podstawie danych{' '}
