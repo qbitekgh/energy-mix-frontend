@@ -30,7 +30,7 @@ function App() {
         </p>
       </header>
 
-      {loading && <p>Ładowanie danych (backend może się "budzić" do 60s przy pierwszym zapytaniu)...</p>}
+      {loading && <p>Ładowanie danych (backend może się "budzić" około 60s przy pierwszym zapytaniu)...</p>}
       {error && <p className="error-message">Błąd: {error}</p>}
       {energyMix && <EnergyMixCharts data={energyMix} />}
       {energyMix && <ChargingWindowForm />}

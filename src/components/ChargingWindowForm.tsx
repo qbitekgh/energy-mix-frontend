@@ -1,17 +1,7 @@
 import { useState } from 'react';
 import { fetchOptimalWindow } from '../api/energyApi';
 import type { OptimalWindowResponse } from '../types/energy';
-
-function formatDateTime(iso: string): string {
-  const date = new Date(iso);
-  return date.toLocaleString('pl-PL', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
+import { formatDateTime } from '../utils/formatting';
 
 function ChargingWindowForm() {
   const [hours, setHours] = useState(2);
@@ -20,7 +10,7 @@ function ChargingWindowForm() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+    e.preventDefault(); // Bez tego przeglądarka przeładowałaby całą stronę przy submicie formularza, resetując cały stan Reacta.
     setLoading(true);
     setError(null);
     setResult(null);

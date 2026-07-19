@@ -1,5 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import type { DailyEnergyMix } from '../types/energy';
+import { formatDayLabel } from '../utils/formatting';
 
 const FUEL_COLORS: Record<string, string> = {
   wind: 'var(--fuel-wind)',
@@ -17,14 +18,10 @@ interface DayPieChartProps {
   dayMix: DailyEnergyMix;
 }
 
-function formatDayLabel(dateStr: string): string {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-}
 
 function DayPieChart({ dayMix }: DayPieChartProps) {
   const chartData = dayMix.fuelShares
-    .filter((share) => share.averagePercentage > 0)
+    .filter((share) => share.averagePercentage > 0) // Pomijam paliwa o zerowym udziale (np. coal), żeby uniknąć niewidocznych wycinków na wykresie kołowym.
     .map((share) => ({
       name: share.fuel,
       value: share.averagePercentage,
